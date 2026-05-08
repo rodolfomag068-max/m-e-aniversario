@@ -1,0 +1,605 @@
+
+<style>
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  @keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  @keyframes sparkle { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.6)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+  @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(600px) rotate(720deg); opacity: 0; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: var(--font-sans, sans-serif); }
+
+  .page {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fff0f5 0%, #fff8e1 50%, #f0f4ff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear infinite;
+    pointer-events: none;
+  }
+
+  .hero {
+    width: 100%;
+    text-align: center;
+    padding: 60px 24px 40px;
+    position: relative;
+    animation: fadeUp .8s ease both;
+  }
+
+  .crown {
+    font-size: 48px;
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .name {
+    font-size: clamp(40px, 10vw, 68px);
+    font-weight: 700;
+    background: linear-gradient(135deg, #e91e8c, #ff6b35, #ffd600);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  .bio {
+    font-size: 14px;
+    color: #666;
+    margin-top: 8px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+  }
+
+  .hero-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .hero-pill {
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(233,30,140,.12);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: #5f3a72;
+    box-shadow: 0 8px 24px rgba(233,30,140,.08);
+  }
+
+  .balloons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 32px 0;
+    flex-wrap: wrap;
+  }
+
+  .balloon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: floatB 2.5s ease-in-out infinite;
+    font-size: 52px;
+  }
+  .balloon:nth-child(2) { animation-delay: .4s; }
+  .balloon:nth-child(3) { animation-delay: .8s; }
+  .balloon:nth-child(4) { animation-delay: 1.2s; }
+  .balloon:nth-child(5) { animation-delay: 1.6s; }
+
+  .balloon .string {
+    width: 1px;
+    height: 40px;
+    background: #ccc;
+    margin-top: 2px;
+  }
+
+  .poem-section {
+    width: 100%;
+    max-width: 640px;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .poem-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 24px rgba(233,30,140,.08), 0 1px 4px rgba(0,0,0,.04);
+    animation: fadeUp .8s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .poem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .section-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4a3060;
+    text-align: center;
+    margin: 20px auto 14px;
+    max-width: 520px;
+    position: relative;
+  }
+
+  .section-heading::after {
+    content: '';
+    width: 64px;
+    height: 4px;
+    display: block;
+    margin: 12px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e91e8c, #ff6b35, #ffd600);
+  }
+
+  .social-note {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto;
+    color: #6b4d80;
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: .88;
+  }
+
+  .social-section {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 36px;
+    padding: 0 24px;
+  }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  .post-card,
+  .gallery-item {
+    display: block;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 16px 32px rgba(0,0,0,.08);
+    border: 1px solid rgba(148, 82, 172, .08);
+    text-decoration: none;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+
+  .post-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px rgba(0,0,0,.14);
+    border-color: rgba(233, 30, 140, .18);
+  }
+
+  .post-media {
+    width: 100%;
+    min-height: 220px;
+    background: linear-gradient(135deg, #fdf4ff 0%, #f8f2fb 50%, #f8f8ff 100%);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .post-media span {
+    color: #6a3f7b;
+    font-weight: 700;
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .post-media img,
+  .post-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .post-meta,
+  .gallery-caption {
+    padding: 18px 20px 24px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #5a3a6f;
+  }
+
+  .post-meta strong,
+  .gallery-caption strong {
+    color: #e91e8c;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .gallery-item {
+    padding: 0;
+  }
+
+  .photo-placeholder {
+    min-height: 200px;
+  }
+
+  .photo-caption {
+    padding: 14px 16px 18px;
+    font-size: 13px;
+    color: #6d4e82;
+    text-align: center;
+  }
+  
+  .poem-card.pink::before   { background: linear-gradient(90deg, #e91e8c, #ff6b9d); }
+  .poem-card.orange::before { background: linear-gradient(90deg, #ff6b35, #ffd600); }
+  .poem-card.purple::before { background: linear-gradient(90deg, #7c3aed, #e91e8c); }
+  .poem-card.teal::before   { background: linear-gradient(90deg, #0ea5e9, #10b981); }
+
+  .poem-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    animation: pulse 2s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  .poem-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b07a9e;
+    margin-bottom: 16px;
+  }
+
+  .poem-text {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #4a3060;
+    font-style: italic;
+  }
+
+  .poem-text strong {
+    font-style: normal;
+    font-weight: 700;
+    color: #e91e8c;
+  }
+
+  .divider {
+    text-align: center;
+    font-size: 24px;
+    margin: 4px 0;
+    animation: sparkle 2s ease-in-out infinite;
+    display: block;
+  }
+
+  .cake-section {
+    margin: 16px 0;
+    text-align: center;
+    animation: fadeUp 1s ease .2s both;
+  }
+
+  .cake-big {
+    font-size: 80px;
+    animation: float 3s ease-in-out infinite .5s;
+    display: inline-block;
+  }
+
+  .wishes {
+    background: linear-gradient(135deg, #e91e8c 0%, #ff6b35 50%, #ffd600 100%);
+    color: white;
+    border-radius: 24px;
+    padding: 32px 28px;
+    text-align: center;
+    animation: fadeUp 1s ease .4s both;
+    box-shadow: 0 8px 32px rgba(233,30,140,.25);
+  }
+
+  .wishes h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .wishes p {
+    font-size: 16px;
+    line-height: 1.8;
+    opacity: .95;
+  }
+
+  .stars-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0 8px;
+    font-size: 22px;
+  }
+
+  .star { animation: sparkle 1.5s ease-in-out infinite; }
+  .star:nth-child(2) { animation-delay: .3s; }
+  .star:nth-child(3) { animation-delay: .6s; }
+  .star:nth-child(4) { animation-delay: .9s; }
+  .star:nth-child(5) { animation-delay: 1.2s; }
+
+  .flowers-top {
+    position: absolute;
+    top: -10px; left: -10px;
+    font-size: 60px;
+    opacity: .15;
+    transform: rotate(-20deg);
+  }
+  .flowers-bottom {
+    position: absolute;
+    bottom: -10px; right: -10px;
+    font-size: 60px;
+    opacity: .15;
+    transform: rotate(20deg);
+  }
+
+  .sign {
+    margin-top: 16px;
+    font-size: 15px;
+    opacity: .9;
+    font-style: italic;
+  }
+</style>
+
+<div class="page" id="page">
+
+  <div class="hero">
+    <div class="crown">👑</div>
+    <div class="name">Tati</div>
+    <div class="subtitle">✦ Feliz aniversário, Tati, mãe e muito mais! ✦</div>
+    <div class="bio">Secretaria municipal de defesa civil • Bacharel em Direito • Direito previdenciário • Mediadora e conciliadora judicial • Mãe atípica</div>
+    <div class="hero-details">
+      <span class="hero-pill">⚖️ Direito Previdenciário</span>
+      <span class="hero-pill">🛡️ Defesa Civil</span>
+      <span class="hero-pill">🕊️ Mediação</span>
+      <span class="hero-pill">💙 Mãe</span>
+    </div>
+  </div>
+
+  <div class="balloons">
+    <div class="balloon">🎈<div class="string"></div></div>
+    <div class="balloon">🎀<div class="string"></div></div>
+    <div class="balloon">🎊<div class="string"></div></div>
+    <div class="balloon">🎁<div class="string"></div></div>
+    <div class="balloon">🎉<div class="string"></div></div>
+  </div>
+
+  <div class="poem-section">
+
+    <div class="poem-card pink">
+      <div class="flowers-top">🌸</div>
+      <div class="poem-icon">🌺</div>
+      <div class="poem-title">✦ Para Você</div>
+      <div class="poem-text">
+        Hoje o mundo para e sorri,<br>
+        porque você veio para florescer.<br>
+        <strong>Tatiane</strong>, nome que carrega luz —<br>
+        em cada passo, um jardim a crescer.<br><br>
+        Você é a cor que pinta o amanhecer,<br>
+        a força gentil de quem sabe viver.
+      </div>
+      <div class="flowers-bottom">🌷</div>
+    </div>
+
+    <span class="divider">✨ ✦ ✨</span>
+
+    <div class="poem-card orange">
+      <div class="poem-icon">☀️</div>
+      <div class="poem-title">✦ Seu Brilho</div>
+      <div class="poem-text">
+        Que cada vela represente<br>
+        um sonho realizado com amor,<br>
+        uma história linda e presente,<br>
+        um futuro cheio de calor.<br><br>
+        Que sua risada ecoe alto,<br>
+        que seus olhos brilhem mais —<br>
+        <strong>Feliz aniversário</strong>, com carinho,<br>
+        hoje e sempre, muito mais!
+      </div>
+    </div>
+
+    <div class="poem-card teal">
+      <div class="poem-icon">🛡️</div>
+      <div class="poem-title">✦ Superpoderes</div>
+      <div class="poem-text">
+        A coragem de quem protege comunidades,<br>
+        a serenidade de quem resolve com justiça.<br>
+        Equilíbrio, empatia e determinação,<br>
+        tudo guiado pelo seu coração.<br><br>
+        Que sua força continue a inspirar<br>
+        todos ao seu redor com amor e verdade.
+      </div>
+    </div>
+
+    <div class="cake-section">
+      <div class="cake-big">🎂</div>
+    </div>
+
+    <div class="poem-card purple">
+      <div class="poem-icon">💜</div>
+      <div class="poem-title">✦ Gratidão</div>
+      <div class="poem-text">
+        Obrigado por existir assim —<br>
+        alegre, forte, especial de verdade.<br>
+        O mundo fica maior e mais bonito<br>
+        com sua presença e sua bondade.<br><br>
+        <strong>Hoje é o seu dia</strong> —<br>
+        celebre, dance, brilhe, floresça.<br>
+        Você merece tudo de mais belo<br>
+        que a vida tem para oferecer.
+      </div>
+    </div>
+
+    <div class="poem-card teal">
+      <div class="poem-icon">🌊</div>
+      <div class="poem-title">✦ Votos do Coração</div>
+      <div class="poem-text">
+        Que os próximos anos te tragam<br>
+        saúde, paz e muita alegria.<br>
+        Que cada novo dia seja<br>
+        repleto de luz, amor e harmonia.<br><br>
+        <strong>Que seus sonhos</strong> encontrem caminhos,<br>
+        que suas metas virem realidade —<br>
+        você merece um futuro lindo,<br>
+        cheio de amor e felicidade!
+      </div>
+    </div>
+
+    <div class="poem-card pink">
+      <div class="poem-icon">⚖️</div>
+      <div class="poem-title">✦ Sua Jornada</div>
+      <div class="poem-text">
+        Defensora civil, advogada de coração,<br>
+        mediadora de conflitos com sabedoria.<br>
+        <strong>Tatiane</strong>, mãe atípica e guerreira,<br>
+        constrói pontes onde outros veem barreiras.<br><br>
+        Que sua força continue a inspirar,<br>
+        justiça e amor em cada lugar.
+      </div>
+    </div>
+
+    <div class="wishes">
+      <div class="stars-row">
+        <span class="star">⭐</span>
+        <span class="star">🌟</span>
+        <span class="star">✨</span>
+        <span class="star">🌟</span>
+        <span class="star">⭐</span>
+      </div>
+      <h2>🎂 Parabéns, Tatiane! 🎂</h2>
+      <p>Que este aniversário seja o começo<br>do seu melhor ano de vida!<br>Com muito amor, carinho e alegria — de alguém que te ama muito. 💛</p>
+      <div class="sign">Com todo o amor do mundo 🌹</div>
+    </div>
+
+  </div>
+
+  <div class="social-section">
+    <div class="section-heading">Posts e Reels do Instagram</div>
+    <p class="social-note">Um cantinho só para a Mãe: posts e reels que mostram seu trabalho, sua fé, sua força e todo o amor que ela compartilha. Clique para ver cada conteúdo direto no perfil da Mãe.</p>
+    <div class="social-grid">
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/DA89aLsv9NJ-EWgR70YMN0YzBKptlRcxnUX-vg0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 1</span></div>
+        <div class="post-meta"><strong>Reel: Defesa Civil</strong><br>👩‍🚒 Registro da Mãe em ação na defesa civil.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/DV6UTpGghVbSfyuWEAGatTuzIrT9gbu7jKcc4E0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 2</span></div>
+        <div class="post-meta"><strong>Reel: Trabalho</strong><br>💼 Momento de serviço e liderança da Mãe.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/DV67EwMAlm3TyRqFeb-QA7UKVeK9PVQYndOSQk0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 3</span></div>
+        <div class="post-meta"><strong>Reel: Homenagem</strong><br>💖 Vídeo com mensagem especial da Mãe.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/p/DXvO0MTgkJCp26e9PFT3iUOISVqDWuk6OhB6Is0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>📸 Post 1</span></div>
+        <div class="post-meta"><strong>Post: Inspiração</strong><br>✨ Texto e imagem que mostram a força e o carinho da Mãe.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/p/DXeQgtcAuR0-riLYjqXxuc-7cWsNPmFKqqC5Pk0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>📸 Post 2</span></div>
+        <div class="post-meta"><strong>Post: Conquista</strong><br>🏅 Registro do esforço da Mãe pela comunidade.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/DXSc2B0gjJdTnzE2tLJBPHcixXDjnXbFtfuVJI0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 4</span></div>
+        <div class="post-meta"><strong>Reel: Evento</strong><br>🎉 Conteúdo de um evento especial com a Mãe.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/p/DXMIhWMgir2VUpY8GUa0MwAlipyiMexJTsl-8I0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>📸 Post 3</span></div>
+        <div class="post-meta"><strong>Post: Fé</strong><br>🙏 Mensagem tocante de espiritualidade da Mãe.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/DXJ-NFjApchh9I2JhKelsGhAcZ2hoHT5vQBMCQ0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 5</span></div>
+        <div class="post-meta"><strong>Reel: Rotina</strong><br>🏃‍♀️ Um momento da rotina da Mãe e do seu dia a dia.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/DXAQtOBAoU1BOAkBC57Y1rJ1Qrmx4bfkZ6-GHA0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 6</span></div>
+        <div class="post-meta"><strong>Reel: Reconhecimento</strong><br>🏆 Conteúdo que celebra uma conquista da Mãe.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/DWv5CkEAlC7W3RM8hW9IJRwK7M1BTwBlgPnLEw0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 7</span></div>
+        <div class="post-meta"><strong>Reel: Comunidade</strong><br>🤝 Momento de cuidado e apoio da Mãe à comunidade.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/p/DWoVEJqFWlYoKKdzncn0D0QasT4P_x_Fi0oCT80/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>📸 Post 4</span></div>
+        <div class="post-meta"><strong>Post: Destaque</strong><br>🌟 Publicação que mostra a presença da Mãe na mídia.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/p/DWeXwEngvZr_3j4UWpwoB_OC4ikQs3D2VFZoQg0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>📸 Post 5</span></div>
+        <div class="post-meta"><strong>Post: Mensagem</strong><br>💌 Reflexões e inspiração da Mãe para quem a acompanha.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/DAGZ-g0OMTXMcU4RXemxhvtbrPq2urLb4nFi_s0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 8</span></div>
+        <div class="post-meta"><strong>Reel: Evento</strong><br>🎤 Vídeo de um momento marcante e especial.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/C9SqymMP3mk_aSfl9gQkC5LWXzT9AbL3yewWeI0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 9</span></div>
+        <div class="post-meta"><strong>Reel: Carinho</strong><br>💞 Post sobre amor, família e amizade da Mãe.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/C7bpdriMGIL_rWc-NVzOdQ-SwI7UTH9FvLLDl80/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 10</span></div>
+        <div class="post-meta"><strong>Reel: Trabalho</strong><br>🧡 Mais um registro do comprometimento da Mãe no cotidiano.</div>
+      </a>
+      <a class="post-card" href="https://www.instagram.com/tatiane_cza/reel/C7XMOz_PNfzljb1LqbMd1VXwVTnDVqimRBttLY0/" target="_blank" rel="noopener noreferrer">
+        <div class="post-media"><span>🎥 Reel 11</span></div>
+        <div class="post-meta"><strong>Reel: Celebração</strong><br>🎈 Conteúdo alegre para assistir direto no perfil da Mãe.</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+const colors = ['#e91e8c','#ff6b35','#ffd600','#7c3aed','#0ea5e9','#10b981','#ff6b9d'];
+const page = document.getElementById('page');
+for (let i = 0; i < 28; i++) {
+  const c = document.createElement('div');
+  c.className = 'confetti-piece';
+  const size = 6 + Math.random() * 10;
+  c.style.cssText = `
+    left:${Math.random()*100}%;
+    top:${-20 - Math.random()*60}px;
+    width:${size}px;
+    height:${size}px;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    border-radius:${Math.random()>.5?'50%':'2px'};
+    animation-duration:${3+Math.random()*5}s;
+    animation-delay:${Math.random()*5}s;
+    opacity:${.6+Math.random()*.4};
+  `;
+  page.appendChild(c);
+}
+</script>
